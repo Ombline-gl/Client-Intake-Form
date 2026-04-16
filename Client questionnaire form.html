@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paris to Versailles - Client Intake Form</title>
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --card: #ffffff;
+      --text: #1f1f1f;
+      --muted: #6b6b6b;
+      --line: #ddd6cc;
+      --accent: #2f4f4f;
+      --accent-2: #8c6b4f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 32px auto;
+      padding: 0 16px 48px;
+    }
+
+    .header {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 12px;
+    }
+
+    h1 {
+      font-size: 30px;
+      color: var(--accent);
+    }
+
+    h2 {
+      font-size: 22px;
+      color: var(--accent);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+
+    p.subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    form {
+      display: grid;
+      gap: 20px;
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .checkboxes,
+    .radios {
+      display: grid;
+      gap: 10px;
+      padding: 10px 0 0;
+    }
+
+    .inline-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 400;
+    }
+
+    .inline-option input {
+      width: auto;
+      margin: 0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      padding-top: 8px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .secondary {
+      background: #ebe5dc;
+      color: var(--text);
+    }
+
+    .note-box {
+      background: #fcfaf7;
+      border: 1px dashed var(--line);
+      padding: 14px;
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 760px) {
+      .grid,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Client Intake Form</h1>
+      <p class="subtitle">Paris to Versailles Private Tours · Qualification call form for website leads and Pipedrive deal updates</p>
+    </div>
+
+    <form id="clientIntakeForm">
+      <section class="section">
+        <h2>1. Internal Lead Tracking</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="callDate">Date of call</label>
+            <input type="date" id="callDate" name="callDate" />
+          </div>
+          <div class="field">
+            <label for="advisorName">Call handled by</label>
+            <input type="text" id="advisorName" name="advisorName" placeholder="Ombline" />
+          </div>
+          <div class="field">
+            <label for="source">Lead source</label>
+            <select id="source" name="source">
+              <option value="">Select</option>
+              <option>Website contact form</option>
+              <option>Phone call</option>
+              <option>Email inquiry</option>
+              <option>Referral</option>
+              <option>Travel agency partner</option>
+              <option>Instagram</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pipedriveDealId">Pipedrive Deal ID <span class="hint">if existing</span></label>
+            <input type="text" id="pipedriveDealId" name="pipedriveDealId" placeholder="Deal or pipeline reference" />
+          </div>
+          <div class="field full">
+            <label for="internalSummary">Internal call summary</label>
+            <textarea id="internalSummary" name="internalSummary" placeholder="Short internal summary of the lead, opportunity, and next step."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>2. Client Contact Details</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="firstName">First name</label>
+            <input type="text" id="firstName" name="firstName" />
+          </div>
+          <div class="field">
+            <label for="lastName">Last name</label>
+            <input type="text" id="lastName" name="lastName" />
+          </div>
+          <div class="field">
+            <label for="email">Personal email</label>
+            <input type="email" id="email" name="email" />
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" name="phone" />
+          </div>
+          <div class="field">
+            <label for="country">Country of residence / origin</label>
+            <input type="text" id="country" name="country" placeholder="USA, UK, Brazil, etc." />
+          </div>
+          <div class="field">
+            <label for="travelingFrom">Traveling from</label>
+            <input type="text" id="travelingFrom" name="travelingFrom" placeholder="City / Country" />
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>3. Traveler Profile</h2>
+        <div class="grid">
+          <div class="field full">
+            <label for="travelerNames">Names and ages of travelers</label>
+            <textarea id="travelerNames" name="travelerNames" placeholder="Example: John Smith, 58; Sarah Smith, 56; Emma Smith, 23"></textarea>
+          </div>
+          <div class="field">
+            <label for="numTravelers">Number of travelers</label>
+            <input type="number" id="numTravelers" name="numTravelers" min="1" />
+          </div>
+          <div class="field">
+            <label for="specialOccasion">Special occasion?</label>
+            <select id="specialOccasion" name="specialOccasion">
+              <option value="">Select</option>
+              <option>No special occasion</option>
+              <option>Birthday</option>
+              <option>Anniversary</option>
+              <option>Honeymoon</option>
+              <option>Family trip</option>
+              <option>Graduation</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="occasionDetails">Occasion details</label>
+            <textarea id="occasionDetails" name="occasionDetails" placeholder="Any special celebration, surprise, milestone, preferences, etc."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>4. Travel Dates & Logistics</h2>
+        <div class="grid-3">
+          <div class="field">
+            <label for="arrivalDate">Arrival date</label>
+            <input type="date" id="arrivalDate" name="arrivalDate" />
+          </div>
+          <div class="field">
+            <label for="departureDate">Departure date</label>
+            <input type="date" id="departureDate" name="departureDate" />
+          </div>
+          <div class="field">
+            <label for="dateFlexibility">Date flexibility</label>
+            <select id="dateFlexibility" name="dateFlexibility">
+              <option value="">Select</option>
+              <option>Exact dates</option>
+              <option>Flexible by 1-2 days</option>
+              <option>Flexible by 1 week</option>
+              <option>Fully flexible</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label for="arrivalCity">Arrival point</label>
+            <input type="text" id="arrivalCity" name="arrivalCity" placeholder="CDG, ORY, train station, etc." />
+          </div>
+          <div class="field">
+            <label for="transportOutsideParis">Outside Paris transport preference</label>
+            <select id="transportOutsideParis" name="transportOutsideParis">
+              <option value="">Select</option>
+              <option>Private driver</option>
+              <option>Train</option>
+              <option>Flexible depending on recommendation</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>5. Budget & Travel Style</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="budgetPerPerson">Budget per person excluding airfare</label>
+            <input type="text" id="budgetPerPerson" name="budgetPerPerson" placeholder="Example: €4,000–€6,000" />
+          </div>
+          <div class="field">
+            <label for="airfareQuote">Need airfare quote?</label>
+            <select id="airfareQuote" name="airfareQuote">
+              <option value="">Select</option>
+              <option>No</option>
+              <option>Yes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tourType">Tour preference</label>
+            <select id="tourType" name="tourType">
+              <option value="">Select</option>
+              <option>Completely private tours</option>
+              <option>Small group tours (max 8)</option>
+              <option>Mix of both</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pace">Preferred pace</label>
+            <select id="pace" name="pace">
+              <option value="">Select</option>
+              <option>Fast paced</option>
+              <option>Balanced pace</option>
+              <option>One organized activity per day</option>
+              <option>Very relaxed pace</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>6. Interests & Trip Content</h2>
+        <div class="grid">
+          <div class="field full">
+            <label>Travel interests</label>
+            <div class="checkboxes">
+              <label class="inline-option"><input type="checkbox" name="interests" value="History" /> History</label>
+              <label class="inline-option"><input type="checkbox" name="interests" value="Culture" /> Culture</label>
+              <label class="inline-option"><input type="checkbox" name="interests" value="Food" /> Food</label>
+              <label class="inline-option"><input type="checkbox" name="interests" value="Wine" /> Wine</label>
+              <label class="inline-option"><input type="checkbox" name="interests" value="Architecture" /> Architecture</label>
+              <label class="inline-option"><input type="checkbox" name="interests" value="Shopping" /> Shopping</label>
+              <label class="inline-option"><input type="checkbox" name="interests" value="Gardens" /> Gardens</label>
+              <label class="inline-option"><input type="checkbox" name="interests" value="Family activities" /> Family activities</label>
+              <label class="inline-option"><input type="checkbox" name="interests" value="Luxury experiences" /> Luxury experiences</label>
+              <label class="inline-option"><input type="checkbox" name="interests" value="Hidden gems" /> Hidden gems</label>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="mustSee">Must-see / must-do activities</label>
+            <textarea id="mustSee" name="mustSee" placeholder="Louvre, Versailles, Eiffel Tower, Seine cruise, opera, wine tasting, day trip, etc."></textarea>
+          </div>
+          <div class="field full">
+            <label for="destinations">Locations / cities of interest</label>
+            <textarea id="destinations" name="destinations" placeholder="Paris, Versailles, Giverny, Champagne, Loire Valley, Normandy, etc."></textarea>
+          </div>
+          <div class="field full">
+            <label for="specialRequests">Special experiences or requests</label>
+            <textarea id="specialRequests" name="specialRequests" placeholder="Private Seine cruise, opera tickets, shopping guide, Michelin-starred restaurant, family-friendly experiences, etc."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>7. Comfort, Mobility & Accommodation</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="walkingLevel">Walking level</label>
+            <select id="walkingLevel" name="walkingLevel">
+              <option value="">Select</option>
+              <option>Very active / happy to walk a lot</option>
+              <option>Moderately active</option>
+              <option>Prefer minimal walking</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="roomPreference">Bedroom preference</label>
+            <input type="text" id="roomPreference" name="roomPreference" placeholder="Double room, twin beds, suite, connecting rooms, etc." />
+          </div>
+          <div class="field full">
+            <label for="accommodationStyle">Accommodation style</label>
+            <textarea id="accommodationStyle" name="accommodationStyle" placeholder="Boutique hotel, palace hotel, apartment, family suite, central location, quiet neighborhood, etc."></textarea>
+          </div>
+          <div class="field full">
+            <label for="healthDietary">Health / dietary concerns</label>
+            <textarea id="healthDietary" name="healthDietary" placeholder="Mobility concerns, allergies, dietary preferences, stroller, wheelchair access, etc."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>8. Sales Qualification & Next Steps</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="urgency">Urgency level</label>
+            <select id="urgency" name="urgency">
+              <option value="">Select</option>
+              <option>Very urgent</option>
+              <option>Within 1 week</option>
+              <option>Within 1 month</option>
+              <option>Research stage</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="proposalNeeded">Proposal requested?</label>
+            <select id="proposalNeeded" name="proposalNeeded">
+              <option value="">Select</option>
+              <option>Yes</option>
+              <option>No</option>
+              <option>Need follow-up call first</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="nextStep">Next step</label>
+            <select id="nextStep" name="nextStep">
+              <option value="">Select</option>
+              <option>Send proposal</option>
+              <option>Send sample itinerary</option>
+              <option>Schedule follow-up call</option>
+              <option>Wait for client confirmation</option>
+              <option>Not qualified</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="followUpDate">Follow-up date</label>
+            <input type="date" id="followUpDate" name="followUpDate" />
+          </div>
+          <div class="field full">
+            <label for="callNotes">Detailed call notes</label>
+            <textarea id="callNotes" name="callNotes" placeholder="Full notes from the call, objections, preferences, level of interest, and what to include in the proposal."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>9. Integration Notes for Julien / Agathe</h2>
+        <div class="note-box">
+          Suggested Pipedrive mapping fields: contact name, email, phone, trip dates, number of travelers, budget, interests, destinations, special requests, call summary, next step, follow-up date, existing deal ID.
+        </div>
+        <div class="grid" style="margin-top:16px;">
+          <div class="field full">
+            <label for="integrationComments">Technical / integration comments</label>
+            <textarea id="integrationComments" name="integrationComments" placeholder="Notes for HTML form to Pipedrive mapping, webhook logic, existing deal matching rules, or custom field notes."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button type="reset" class="secondary">Reset</button>
+        <button type="submit" class="primary">Save Lead Intake</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('clientIntakeForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      alert('Form ready for integration. Julien can connect this to Pipedrive via webhook, API, or automation tool.');
+    });
+  </script>
+</body>
+</html>
